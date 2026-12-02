@@ -51,7 +51,13 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-6 text-sm text-white/40">
             <a href="#motorcycles" className="hover:text-white/70 transition-colors">ሞዴሎች</a>
             <a href="#gallery" className="hover:text-white/70 transition-colors">ጋለሪ</a>
-            <a href="#license" className="hover:text-white/70 transition-colors">ፍቃድ</a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-license"))}
+              className="hover:text-white/70 transition-colors cursor-pointer"
+            >
+              ፍቃድ
+            </button>
             <a href="#features" className="hover:text-white/70 transition-colors">አገልግሎቶች</a>
             <a href="#contact" className="hover:text-white/70 transition-colors">አስይዙ</a>
           </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Expand } from "lucide-react";
+import { Expand, FileCheck2 } from "lucide-react";
 import Lightbox from "./Lightbox";
 
 // Automatically load all 11 gallery images
@@ -77,6 +77,45 @@ export default function GallerySection() {
               </div>
             </motion.div>
           ))}
+
+          {/* 12th Grid Slot: Attractive Business License Button */}
+          <motion.button
+            type="button"
+            custom={galleryImages.length}
+            variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-30px" }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => window.dispatchEvent(new Event("open-license"))}
+            aria-label="የንግድ ፍቃድ ይመልከቱ"
+            className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-emerald-600 via-green-600 to-teal-700 border-2 border-emerald-400/60 flex flex-col items-center justify-center text-center gap-2 sm:gap-2.5"
+            style={{ boxShadow: "0 8px 28px rgba(22, 163, 74, 0.28)", padding: "14px" }}
+          >
+            {/* Subtle glowing background effect */}
+            <div className="absolute -top-8 -right-8 w-24 h-24 bg-white/15 rounded-full blur-xl pointer-events-none" />
+            <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-amber-300/20 rounded-full blur-xl pointer-events-none" />
+
+            <motion.div
+              animate={{ scale: [1, 1.08, 1] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 backdrop-blur-sm border border-white/40 flex items-center justify-center shadow-inner"
+            >
+              <FileCheck2 className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+            </motion.div>
+
+            <span className="relative text-base sm:text-lg md:text-xl font-black text-white leading-tight tracking-tight drop-shadow-sm">
+              የንግድ ፍቃድ
+            </span>
+
+            <span
+              className="relative inline-flex items-center gap-1 bg-amber-300 group-hover:bg-amber-200 text-green-950 text-[11px] sm:text-xs font-extrabold rounded-full shadow-md transition-colors"
+              style={{ padding: "5px 14px" }}
+            >
+              ለማየት ይጫኑ
+            </span>
+          </motion.button>
         </div>
       </div>
 
