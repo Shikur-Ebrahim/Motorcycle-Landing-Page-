@@ -101,22 +101,13 @@ export default function FeaturesSection() {
       className="section-padding relative overflow-hidden"
       id="features"
       style={{
-        background: "linear-gradient(135deg, #f8faff 0%, #eef4ff 50%, #f0fdf4 100%)",
+        background:
+          "radial-gradient(circle at 0% 0%, rgba(191, 219, 254, 0.25) 0%, transparent 45%), radial-gradient(circle at 100% 100%, rgba(187, 247, 208, 0.25) 0%, transparent 45%), linear-gradient(135deg, #f8faff 0%, #eef4ff 50%, #f0fdf4 100%)",
       }}
     >
-      {/* Background decorations */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-blue-200/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-200/20 rounded-full blur-3xl" />
-
       <div className="relative max-w-7xl mx-auto">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
-        >
+        <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full mb-5 shadow-lg shadow-blue-200">
             <Star className="w-4 h-4 fill-yellow-300 text-yellow-300" />
             ለምን እኛን ይምረጡ?
@@ -128,7 +119,7 @@ export default function FeaturesSection() {
             እኛ ምርጥ ሞተርሳይክሎችን ከምርጥ ዋጋ ጋር እናቀርባለን
           </p>
           <div className="w-20 h-1.5 bg-gradient-to-r from-blue-600 to-green-500 rounded-full mx-auto mt-5" />
-        </motion.div>
+        </div>
 
         {/* Features Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -137,16 +128,12 @@ export default function FeaturesSection() {
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 className={`relative rounded-2xl p-6 bg-gradient-to-br ${feature.bg} border ${feature.border} shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden group`}
               >
                 {/* Background gradient on hover */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300 rounded-2xl`}
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300 rounded-2xl`}
                 />
 
                 {/* Icon */}
@@ -169,13 +156,7 @@ export default function FeaturesSection() {
         </div>
 
         {/* Stats row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-14 grid grid-cols-3 gap-4 md:gap-8 max-w-2xl mx-auto"
-        >
+        <div className="mt-14 grid grid-cols-3 gap-4 md:gap-8 max-w-2xl mx-auto">
           {[
             { value: "100%", label: "አዲስ ሞተርሳይክሎች" },
             { value: "2026", label: "የሞዴል ዓመት" },
@@ -188,7 +169,7 @@ export default function FeaturesSection() {
               <div className="text-gray-500 text-sm font-medium">{stat.label}</div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

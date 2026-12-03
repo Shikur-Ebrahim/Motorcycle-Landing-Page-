@@ -1,21 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Expand } from "lucide-react";
 import Lightbox from "./Lightbox";
 
 const motorcycleImages = Array.from({ length: 10 }, (_, i) => `/motorcycles/bike${i + 1}.jpg`);
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" as const },
-  }),
-};
 
 export default function MotorcyclesSection() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -24,13 +15,7 @@ export default function MotorcyclesSection() {
     <section className="section-padding bg-white" id="motorcycles">
       {/* Section Header */}
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+        <div className="text-center mb-12">
 
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-4">
             🏍️ ዘላለም ይበልጣል የሞተርሳይክል ሽያጭ
@@ -39,19 +24,14 @@ export default function MotorcyclesSection() {
             ምርጥ የሞተርሳይክል ሞዴሎቻችን ይመልከቱ። ሁሉም 100% አዲስ ናቸው።
           </p>
           <div className="w-20 h-1.5 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full mx-auto mt-5" />
-        </motion.div>
+        </div>
 
         {/* Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5">
           {motorcycleImages.map((src, i) => (
-            <motion.div
+            <div
               key={i}
-              custom={i}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-30px" }}
-              className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-shadow duration-400"
+              className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-shadow duration-300"
               onClick={() => setLightboxIndex(i)}
               style={{ boxShadow: "0 4px 20px rgba(30, 64, 175, 0.08)" }}
             >
@@ -74,7 +54,7 @@ export default function MotorcyclesSection() {
                 </div>
 
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

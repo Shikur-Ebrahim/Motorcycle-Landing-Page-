@@ -8,7 +8,7 @@ import FloatingCallButton from "@/components/FloatingCallButton";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen overflow-x-clip">
       {/* SECTION 2: Main Motorcycle Models */}
       <MotorcyclesSection />
 
